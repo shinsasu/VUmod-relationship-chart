@@ -1,0 +1,19 @@
+{
+  "name": "vumod-relationship-chart",
+  "version": "0.1.0",
+  "description": "Bunnyboard Relations tab mod for Venus University (Venus Extracurriculars)",
+  "author": "Shin",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "package": "node scripts/build.mjs --zip",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.18",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}
