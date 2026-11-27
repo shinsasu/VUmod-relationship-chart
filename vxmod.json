@@ -29,6 +29,7 @@
     "shared:npcPairOf",
     "shared:zoneOf"
   ],
+  "main": false,
   "scope": "anytime",
   "defaultOn": true
 }
