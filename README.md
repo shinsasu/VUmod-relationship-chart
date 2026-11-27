@@ -27,8 +27,8 @@ An interactive **Bunnyboard** mod for **Venus University** (`v0.9.2` / Venus Ext
 ## Installation (Players)
 
 1. Download `relationship-chart-0.1.0.zip` from [Releases](https://github.com/shinsasu/VUmod-relationship-chart/releases).
-2. Install it via the game's **Mods** menu (or extract the zip into your mods folder so `vxmod.json`, `renderer.js`, and `style.css` sit inside `<mods>/relationship-chart/0.1.0/`).
-3. Launch the game, ensure **Relationship Chart** is enabled in **Main Menu → Mods**, load a save, and open **Bunnyboard → RELATIONS**.
+2. Install it via the game's **Mods** menu (by extracting the zip into your mods folder so `vxmod.json`, `renderer.js`, and `style.css` sit inside `<mods>/relationship-chart/0.1.0/`).
+3. Launch the game, ensure **Relationship Chart** is enabled in **Main Menu → Mods**.
 
 ---
 
