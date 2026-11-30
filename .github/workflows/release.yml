@@ -1,9 +1,16 @@
 name: Release
 
+# Runs when a version tag (v0.1.3, v0.2.0, ...) is pushed, or by hand from the Actions tab:
+# Actions -> Release -> "Run workflow", then enter an existing tag such as v0.1.3.
 on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to release (e.g. v0.1.3)'
+        required: true
 
 permissions:
   contents: write
@@ -11,8 +18,12 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.TAG }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -20,7 +31,15 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run package
+      - name: Check the tag matches the manifest version
+        run: |
+          version=$(node -p "require('./vxmod.json').version")
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::Tag $TAG does not match vxmod.json version $version (expected v$version)"
+            exit 1
+          fi
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.TAG }}
           files: release/*.zip
           generate_release_notes: true
