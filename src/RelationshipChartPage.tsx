@@ -27,7 +27,6 @@ import {
   type NpcRelationship
 } from '@vx/modkit/shared'
 import { RelationshipChartIcon } from './RelationshipChartIcon'
-import './RelationshipChart.css'
 
 const MOD_ID = 'relationship-chart'
 
@@ -82,12 +81,16 @@ interface GraphEdge {
   playerFlags?: CharFlags
 }
 
+/**
+ * Theme-aware colours, defined per day/night theme in RelationshipChart.css. These are CSS
+ * `var()` references, so apply them through `style` — SVG presentation attributes ignore `var()`.
+ */
 const EDGE_COLORS: Record<EdgeKind, string> = {
-  lover: '#f472b6',
-  crush: '#fbbf24',
-  friend: '#34d399',
-  neutral: '#94a3b8',
-  enemy: '#f87171'
+  lover: 'var(--rel-lover)',
+  crush: 'var(--rel-crush)',
+  friend: 'var(--rel-friend)',
+  neutral: 'var(--rel-neutral)',
+  enemy: 'var(--rel-enemy)'
 }
 
 /** Computes node positions with Player at middle-top and up to 24 NPCs in 1 or 2 lower arcs. */
@@ -111,7 +114,7 @@ function layoutNodes(
       y: 58,
       radius: 26,
       avatarUrl: playerPicture,
-      ringColor: '#f5b8d5'
+      ringColor: 'var(--vu-accent)'
     }
   ]
 
@@ -133,7 +136,7 @@ function layoutNodes(
       const info = charInfo[id]
       const flags = info?.flags ?? emptyFlags()
       const aff = affectionFor(info, today, char)
-      let ringColor = '#64748b'
+      let ringColor = EDGE_COLORS.neutral
       let badgeText: string | undefined
       if (flags.isLover) {
         ringColor = EDGE_COLORS.lover
@@ -514,7 +517,7 @@ export function RelationshipChartPage(): JSX.Element | null {
             >
               <defs>
                 <marker id="vu-rel-arrow-crush" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" />
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" style={{ fill: EDGE_COLORS.crush }} />
                 </marker>
                 {nodes.map((n) => (
                   <clipPath key={`clip-${n.id}`} id={`vu-rel-clip-${n.id}`}>
@@ -559,7 +562,7 @@ export function RelationshipChartPage(): JSX.Element | null {
                       y1={y1}
                       x2={x2}
                       y2={y2}
-                      stroke={edge.color}
+                      style={{ stroke: edge.color }}
                       strokeWidth={isSelectedEdge ? edge.strokeWidth + 1.4 : edge.strokeWidth}
                       strokeDasharray={edge.dashed ? '5 4' : undefined}
                       markerEnd={
@@ -596,7 +599,7 @@ export function RelationshipChartPage(): JSX.Element | null {
                       cy={node.y}
                       r={node.radius}
                       className="vu-rel-node-ring"
-                      stroke={node.ringColor}
+                      style={{ stroke: node.ringColor }}
                     />
                     {node.avatarUrl ? (
                       <image
@@ -609,14 +612,7 @@ export function RelationshipChartPage(): JSX.Element | null {
                         clipPath={`url(#vu-rel-clip-${node.id})`}
                       />
                     ) : (
-                      <text
-                        x={node.x}
-                        y={node.y + 4}
-                        textAnchor="middle"
-                        fill="#f5edf2"
-                        fontSize={12}
-                        fontWeight={700}
-                      >
+                      <text x={node.x} y={node.y + 4} className="vu-rel-node-initials">
                         {node.name.slice(0, 2).toUpperCase()}
                       </text>
                     )}

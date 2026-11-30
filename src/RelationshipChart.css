@@ -9,6 +9,21 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: inherit;
+
+  /* Graph palette: bright on the night theme, deepened for contrast on the day theme. */
+  --rel-lover: #f472b6;
+  --rel-crush: #fbbf24;
+  --rel-friend: #34d399;
+  --rel-neutral: #94a3b8;
+  --rel-enemy: #f87171;
+}
+
+[data-theme='day'] .vu-rel-chart {
+  --rel-lover: #db2777;
+  --rel-crush: #b45309;
+  --rel-friend: #047857;
+  --rel-neutral: #64748b;
+  --rel-enemy: #dc2626;
 }
 
 .vu-rel-heading {
@@ -155,6 +170,12 @@
   stroke: var(--vu-recessed);
   stroke-width: 3px;
   stroke-linejoin: round;
+}
+
+.vu-rel-node-initials {
+  font: 700 12px var(--font-mono, monospace);
+  fill: var(--vu-text);
+  text-anchor: middle;
 }
 
 .vu-rel-node-sub {

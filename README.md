@@ -3,7 +3,7 @@
 An interactive **Bunnyboard** mod for **Venus University** (`v0.9.2` / Venus Extracurriculars `kit 0.7.0`) that adds a **RELATIONS** tab displaying a live SVG relationship network graph for the player and all NPCs.
 
 **Author:** Shin  
-**Version:** 0.1.0  
+**Version:** see [`vxmod.json`](vxmod.json) / [Releases](https://github.com/shinsasu/VUmod-relationship-chart/releases)  
 **Scope:** `anytime` (safe to toggle on/off at any point; does not modify save data)
 
 ---
@@ -26,9 +26,27 @@ An interactive **Bunnyboard** mod for **Venus University** (`v0.9.2` / Venus Ext
 
 ## Installation (Players)
 
-1. Download `relationship-chart-0.1.0.zip` from [Releases](https://github.com/shinsasu/VUmod-relationship-chart/releases).
-2. Install it via the game's **Mods** menu (by extracting the zip into your mods folder so `vxmod.json`, `renderer.js`, and `style.css` sit inside `<mods>/relationship-chart/0.1.0/`).
-3. Launch the game, ensure **Relationship Chart** is enabled in **Main Menu → Mods**.
+1. Download the latest `relationship-chart-<version>.zip` from [Releases](https://github.com/shinsasu/VUmod-relationship-chart/releases).
+2. Extract it into the game's `data\mods\` folder (next to `Venus University.exe`; create `mods` if it isn't there). The zip already contains the right folders, so you end up with:
+   ```
+   data\mods\relationship-chart\<version>\vxmod.json
+                                          renderer.js
+   ```
+   Using Windows' **Extract All…**? It suggests a new folder named after the zip. Change the destination to the `data\mods` folder itself.
+3. Launch the game and make sure **Relationship Chart** is enabled in **Main Menu → Mods**.
+
+### Updating
+
+Extract the new zip the same way. It adds a new version folder next to the old one, and the game automatically uses the highest version. You can delete the old version folder afterwards, but you don't have to.
+
+> The version folder is required: the game does not load a mod placed directly in `data\mods\relationship-chart\`.
+
+### Alternative: link a folder
+
+If you'd rather keep mods somewhere else, the **Mods** screen can also load a mod from any folder you link at the bottom of the screen. The link takes effect on the next restart. Link the folder that directly contains `vxmod.json` (for example `...\relationship-chart\0.1.3\` from the zip). There's no version folder rule here.
+
+- **Updating:** the link points at one exact folder, so either copy the new files over the old ones, or link the new version's folder instead.
+- A linked folder replaces an installed copy of the same mod while it's linked, and the game reloads it automatically when its files change.
 
 ---
 
@@ -37,8 +55,19 @@ An interactive **Bunnyboard** mod for **Venus University** (`v0.9.2` / Venus Ext
 ```bash
 npm install
 npm run typecheck
-npm run build      # outputs dist/ (vxmod.json, renderer.js, style.css, README.md)
-npm run package    # also creates release/relationship-chart-0.1.0.zip
+npm run build      # outputs dist/ (vxmod.json, renderer.js with the CSS bundled in, README.md)
+npm run package    # also creates release/relationship-chart-<version>.zip
 ```
 
 To test locally in a Venus Extracurriculars dev build, add the absolute path to `dist/` in your game settings `devModFolders` array (or load the packaged zip).
+
+### Releasing
+
+Never edit the version by hand in only one file: `npm run build` refuses to run if `package.json` and `vxmod.json` disagree.
+
+```bash
+npm version patch          # bumps package.json + lock, syncs vxmod.json, commits, tags vX.Y.Z
+git push --follow-tags     # the v* tag triggers .github/workflows/release.yml, which builds and attaches the zip
+```
+
+Tags use the `vX.Y.Z` form (no dot after `v`).
